@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Dashboard</h1></div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">{{ stats.members }}</div><div class="stat-label">Members</div></div>
+  <div class="stat"><div class="stat-num">{{ stats.plans }}</div><div class="stat-label">Plans</div></div>
+  <div class="stat"><div class="stat-num">{{ stats.trainers }}</div><div class="stat-label">Trainers</div></div>
+  <div class="stat green"><div class="stat-num">{{ stats.paid }}</div><div class="stat-label">Payments received</div></div>
+  <div class="stat red"><div class="stat-num">{{ stats.unpaid }}</div><div class="stat-label">Payments pending</div></div>
+</div>
+
+<div class="page-head" style="margin-top:28px"><h2>Recently added members</h2>
+  <div class="actions"><a class="btn primary" href="{{ url_for('staff_member_add') }}">+ Add member</a></div>
+</div>
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Mobile</th><th>Plan</th><th>Joined</th></tr></thead>
+    <tbody>
+    {% for m in recent %}
+      <tr><td>{{ m.member_id }}</td><td>{{ m.member_name }}</td><td>{{ m.mobile }}</td>
+          <td><span class="badge blue">{{ m.plan }}</span></td><td>{{ m.joining_date }}</td></tr>
+    {% else %}
+      <tr><td colspan="5" class="empty">No members yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<div class="page-head"><h1>My profile</h1>
+  <div class="actions"><a class="btn ghost" href="{{ url_for('member_mobile') }}">Update mobile</a></div>
+</div>
+<div class="card profile">
+  <div class="avatar">{{ me.member_name[0]|upper }}</div>
+  <div class="profile-body">
+    <h2>{{ me.member_name }}</h2>
+    <span class="badge blue">{{ me.plan }} plan</span>
+    <dl class="details">
+      <div><dt>Member id</dt><dd>{{ me.member_id }}</dd></div>
+      <div><dt>Mobile</dt><dd>{{ me.mobile }}</dd></div>
+      <div><dt>Email</dt><dd>{{ me.email }}</dd></div>
+      <div><dt>Age</dt><dd>{{ me.age }}</dd></div>
+      <div><dt>Joining date</dt><dd>{{ me.joining_date }}</dd></div>
+    </dl>
+  </div>
+</div>
+{% endblock %}

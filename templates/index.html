@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <h1>Welcome to GymFit</h1>
+  <p>Gym Membership Management System. Choose how you want to log in.</p>
+</div>
+<div class="choice-grid">
+  <a class="choice-card" href="{{ url_for('login_staff') }}">
+    <div class="choice-icon">S</div>
+    <h2>Staff panel</h2>
+    <p>Manage members, plans, trainers and payments.</p>
+    <span class="btn primary">Staff login</span>
+  </a>
+  <a class="choice-card" href="{{ url_for('login_member') }}">
+    <div class="choice-icon alt">M</div>
+    <h2>Member panel</h2>
+    <p>View your profile, plans, trainers and payments.</p>
+    <span class="btn primary">Member login</span>
+  </a>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{{ title }}</h1></div>
+<div class="card form-card">
+  {% if errors %}<div class="flash error">Please fix the highlighted fields.</div>{% endif %}
+  <form method="post" novalidate>
+    {% for f in fields %}
+    <div class="field {{ 'has-error' if f.name in errors }}">
+      <label for="{{ f.name }}">{{ f.label }}</label>
+      {% if f.type == 'select' %}
+        <select id="{{ f.name }}" name="{{ f.name }}">
+          {% for val, text in f.options %}
+            <option value="{{ val }}" {{ 'selected' if val|string == f.value|string }}>{{ text }}</option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input id="{{ f.name }}" name="{{ f.name }}" type="{{ f.type }}" value="{{ f.value }}"
+               {% if f.type == 'tel' %}maxlength="10"{% endif %}>
+      {% endif %}
+      {% if f.help %}<small>{{ f.help }}</small>{% endif %}
+      {% if f.name in errors %}<div class="error">{{ errors[f.name] }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    <div class="form-actions">
+      <button class="btn primary" type="submit">{{ submit_label }}</button>
+      <a class="btn ghost" href="{{ back_url }}">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  // payment form: if "No" is chosen, the app must be "-"; if "Yes", it cannot be "-"
+  var paid = document.getElementById('paid');
+  var paidBy = document.getElementById('paid_by');
+  if (paid && paidBy) {
+    function syncPaidBy() {
+      if (paid.value === 'No') { paidBy.value = '-'; paidBy.disabled = true; }
+      else { paidBy.disabled = false; if (paidBy.value === '-') { paidBy.value = 'GPay'; } }
+    }
+    paid.addEventListener('change', syncPaidBy);
+    document.querySelector('form').addEventListener('submit', function () { paidBy.disabled = false; });
+    syncPaidBy();
+  }
+</script>
+{% endblock %}

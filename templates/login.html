@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card login-card">
+  <h1>{{ title }}</h1>
+  <p class="muted">{{ subtitle }}</p>
+  <form method="post" novalidate>
+    {% for name, label, kind in fields %}
+    <div class="field">
+      <label for="{{ name }}">{{ label }}</label>
+      <input id="{{ name }}" name="{{ name }}" type="{{ kind }}" autocomplete="off" required>
+    </div>
+    {% endfor %}
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Login</button>
+      <a class="btn ghost" href="{{ url_for('index') }}">Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

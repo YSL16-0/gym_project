@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Database error{% endblock %}
+{% block content %}
+<div class="card login-card">
+  <h1>Database error</h1>
+  <p class="muted">The program could not finish this action.</p>
+  <div class="flash error">{{ message }}</div>
+  <p class="muted">Check that MySQL is running and that the password in <code>database_/db.py</code> is correct.</p>
+  <div class="form-actions"><a class="btn primary" href="{{ url_for('index') }}">Go to home</a></div>
+</div>
+{% endblock %}
